@@ -1,0 +1,6 @@
+weights 1 289/768 27/128
+log K > 1568352/30475 > 74 log 2
+refined charges 17/16 1445/3072 81/256 sum 5681/3072
+refined log K > 12546816/142025 > 127 log 2
+local < 5501256033/66367400000 < .083
+one more round < .032

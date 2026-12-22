@@ -1,0 +1,15 @@
+span 1 0.05 max bias budget 0.00000   KL / leading 1.000417
+span 1 0.02 max bias budget 0.00000   KL / leading 1.000067
+span 2 0.05 max bias budget 0.44721   KL / leading 1.007210
+span 2 0.02 max bias budget 0.28284   KL / leading 1.001137
+span 3 0.05 max bias budget 0.54721   KL / leading 1.017144
+span 3 0.02 max bias budget 0.32284   KL / leading 1.002724
+span 4 0.05 max bias budget 0.80742   KL / leading 1.027136
+span 4 0.02 max bias budget 0.42364   KL / leading 1.004307
+threshold -1 rate 0.6145557 vs 0.6145625   error 0.1461702 vs 0.1461779
+threshold 0 rate 0.3209902 vs 0.3209971   error 0.2155785 vs 0.2155855
+threshold 1 rate 0.1067094 vs 0.1067114   error 0.3685185 vs 0.3685234
+K 9 forward KL min/mean/max 0.20286 0.26755 0.33504 independent 0.11570
+K 33 forward KL min/mean/max 0.06297 0.10474 0.14999 independent 0.11570
+K 129 forward KL min/mean/max 0.01678 0.02164 0.02670 independent 0.11570
+K 513 forward KL min/mean/max 0.00465 0.00549 0.00665 independent 0.11570

@@ -1,0 +1,22 @@
+alternating ranks 1..10, exact DP 40 cases OK
+window tests 6578 labelings OK
+adaptive 4 2 0.1 5.000083337e-05 5.000083337e-05
+adaptive 6 2 0.1 0.0001000016667 0.0001000016667
+adaptive 8 3 0.1 4.999996861e-09 5.000000008e-09
+adaptive 4 2 0.45 0.02064560128 0.02064560128
+adaptive 6 2 0.45 0.04129120256 0.04129120256
+adaptive 8 3 0.45 0.0008409920519 0.0008409920519
+adaptive 4 2 0.9 0.1154406069 0.3791913303
+adaptive 6 2 0.9 0.3291240008 0.7583826607
+adaptive 8 3 0.9 0.03268663868 0.2341824281
+replayed I, residual, KL 0.400531 0.60994 2.841273
+spin factorization, smoothed orientation OK
+clip -2   e=0.0000000  rate=1.0000000
+clip -1   e=0.0313711  rate=0.6089978
+clip  0   e=0.1486788  rate=0.3183099
+clip  1   e=0.3358700  rate=0.1089978
+clip  2   e=0.5000000  rate=0.0000000
+rho=.5, R 2 log2 M 6 independent KL now / next 1.98979 0.0605864
+rho=.5, R 3 log2 M 12 independent KL now / next 8.00326 0.0156174
+rho=.5, R 4 log2 M 24 independent KL now / next 128 0.000976562
+rho=.5, R 5 log2 M 48 independent KL now / next 32768 3.8147e-06
