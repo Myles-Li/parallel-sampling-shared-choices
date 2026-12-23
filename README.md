@@ -1,10 +1,12 @@
 # The cost of a shared choice in parallel sampling
 
-[Article](paper.pdf) · [Source](paper.typ) · [Finite example](finite.py) · [Sampler](decision.py) · [Lean scope](FORMAL.md) · [Experiments](table.txt) · Version 1.0
+[Article](paper.pdf) · [LaTeX source](paper.tex) · [Rebuild](BUILD.md) · [Finite example](finite.py) · [Sampler](decision.py) · [Lean scope](FORMAL.md) · [Experiments](table.txt) · Version 1.1
 
 A decoder can choose a style once and use it everywhere. What happens when it faces thousands of separate nearby decisions instead? For a symmetric 32,768-sign Markov chain with adjacent correlation 1/2, a three-round decoder with one shared label per batch needs **more than 2<sup>127</sup> options** in at least one round at a whole-string forward KL budget of 0.1 nat. Give each neighboring anchor pair its own independent bit and three rounds suffice. A fourth round also works with independent sites.
 
 [Wen et al.](https://arxiv.org/pdf/2608.25505v2) analyze independent batches. [Ahmed et al.](https://arxiv.org/pdf/2607.27529v1) give the posterior decomposition for mixtures and a parity lower bound. [Huang et al.](https://sia.mit.edu/dev_site/wp-content/uploads/2020/11/2020-huang-xu-zheng-wornell-isit.pdf) develop a local common-information objective. We bound a finite menu across adaptive rounds, solve the leading weak-correlation tradeoff including the transition curve, and derive a sharp fixed-grid law for local overlap. The count is support size. It does not imply an equivalent parameter count or a speedup. The small text comparisons favor a simple chain on likelihood.
+
+Version 1.1 puts the same results in the JMLR preprint layout. The section and theorem numbers, assumptions, proofs, data and Lean scope are unchanged. Readers can follow linked citations and check both tables against the original training records. This independent preprint carries no claim of journal submission or acceptance. The [original edition](https://github.com/Myles-Li/parallel-sampling-shared-choices/tree/v1.0) remains available.
 
 ## Try it
 
@@ -72,12 +74,16 @@ For the archived runs, execute `python -B summary.py` and `python -B novel_summa
 
 ## Rebuild the article
 
-The complete figure is included. To regenerate it, use ReportLab 4.4.9. Compile the paper with the typst Python wheel 0.15.2, which reports Typst 0.15.1 in PDF metadata. These stages may use separate environments.
+The [build instructions](BUILD.md) pin the official style by commit and SHA-256. With Tectonic on PATH and Python 3.11 or later, use a clean copy and run the following commands. The first build retrieves the official style if missing. You can also supply the pinned file yourself.
 
 ```sh
-python -B figure.py
-python -B -c "import typst; typst.compile('paper.typ',output='paper.pdf',ignore_system_fonts=True)"
+python -m pip install -r requirements.txt
+python -B build.py --fetch-style
+python -B check_pdf.py
+python -B build.py --cached
 ```
+
+The included [figure](frontier.pdf) is ready to use. To regenerate it with embedded fonts, run `python -B figure.py` with ReportLab 4.4.9. The original [Typst source](paper.typ) is retained for comparison. Its exact historical inputs and instructions are in [v1.0](https://github.com/Myles-Li/parallel-sampling-shared-choices/tree/v1.0).
 
 ## Scope and licenses
 
@@ -86,5 +92,6 @@ The project was developed with human direction and OpenAI Codex assistance in re
 For [Dependence Cost of Independent Updates in Masked Diffusion](https://openreview.net/forum?id=qB1qJv3woK), we checked the [public abstract](https://acceptodds.com/papers/iclr2027-46248) only. It reports an exact exponential mixture requirement for independent correlated pairs and an exact two-round sampler. We make no priority claim for these observations.
 
 * Original Python and Lean code, executable snippets, lakefile.toml and setup files use [MIT](LICENSE-MIT). Keep the license notice when redistributing copies or substantial portions.
-* Original paper and source text, figures, Markdown and compiled tables use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit *The cost of a shared choice in parallel sampling*, Parallel Choices contributors, version 1.0, with a link to the source where available and an indication of changes. The same grant applies to original rights in the run records and proof logs. No exclusive rights are claimed in facts.
-* Dependencies, font subsets, upstream papers and external texts retain their own terms. See [Typst assets](https://github.com/typst/typst-assets/blob/main/NOTICE) and the linked data sources. No upstream code, dependency archives or corpus excerpts are bundled. The MIT grant covers code only.
+* Original paper and source text, figures, Markdown and compiled tables use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit *The cost of a shared choice in parallel sampling*, Parallel Choices contributors, [version 1.1](https://github.com/Myles-Li/parallel-sampling-shared-choices/tree/v1.1), with a link to the source where available and an indication of changes. The same grant applies to original rights in the run records and proof logs. No exclusive rights are claimed in facts.
+* The local template helpers [build.py](build.py) and [check_pdf.py](check_pdf.py) and the LaTeX starter retain the template contributors' [MIT notice](STYLE-LICENSE). The [official JMLR style](https://github.com/JmlrOrg/jmlr-style-file/blob/f413f638b407af76074813f8f88a82a7a5a81e9d/jmlr2e.sty) is obtained separately and retains its upstream notices.
+* Dependencies, fonts, upstream papers and external texts retain their own terms. The chart embeds subsets of the Bitstream Vera fonts supplied with ReportLab. See [font notices](FONT-LICENSE). No corpus excerpts, weights or dependency distributions are bundled. The project MIT grant covers code only.
